@@ -1,0 +1,1882 @@
+# NULL — Founding Specification
+
+> **An open foundation for user-owned computing.**
+>
+> **Your data. Your identity. Your devices. Your infrastructure. Your choice.**
+
+**Project:** NULL
+**Document:** Founding Specification
+**Specification Version:** 0.1.0
+**Project Stage:** Pre-Alpha / Foundational Research
+**Status:** Living Document
+**Primary Milestone:** Working Personal Computing Prototype
+**Audience:** Individuals, developers, researchers, institutions, organisations, and independent implementers
+
+---
+
+## Table of Contents
+
+* [0. Executive Summary](#0-executive-summary)
+* [1. The Declaration](#1-the-declaration)
+* [2. The Problem](#2-the-problem)
+* [3. The Vision](#3-the-vision)
+* [4. Who NULL Is For](#4-who-null-is-for)
+* [5. What NULL Is](#5-what-null-is)
+* [6. What NULL Is Not](#6-what-null-is-not)
+* [7. Core Principles](#7-core-principles)
+* [8. The NULL Model](#8-the-null-model)
+* [9. Architectural Philosophy](#9-architectural-philosophy)
+* [10. System Architecture](#10-system-architecture)
+* [11. NULL Core](#11-null-core)
+* [12. Identity](#12-identity)
+* [13. Data](#13-data)
+* [14. Permissions](#14-permissions)
+* [15. Privacy](#15-privacy)
+* [16. Security](#16-security)
+* [17. Networking](#17-networking)
+* [18. Synchronisation](#18-synchronisation)
+* [19. Applications](#19-applications)
+* [20. Protocols](#20-protocols)
+* [21. Cross-Platform Architecture](#21-cross-platform-architecture)
+* [22. Interoperability](#22-interoperability)
+* [23. Forkability](#23-forkability)
+* [24. Local-First Design](#24-local-first-design)
+* [25. Trust Model](#25-trust-model)
+* [26. Threat Model](#26-threat-model)
+* [27. Cryptography](#27-cryptography)
+* [28. Artificial Intelligence](#28-artificial-intelligence)
+* [29. Institutional Use](#29-institutional-use)
+* [30. Accessibility](#30-accessibility)
+* [31. Internationalisation](#31-internationalisation)
+* [32. Technology Strategy](#32-technology-strategy)
+* [33. Repository Architecture](#33-repository-architecture)
+* [34. Development Methodology](#34-development-methodology)
+* [35. Prototype — Version 0.01](#35-prototype--version-001)
+* [36. Development Roadmap](#36-development-roadmap)
+* [37. Security Development Lifecycle](#37-security-development-lifecycle)
+* [38. Testing](#38-testing)
+* [39. Documentation](#39-documentation)
+* [40. Governance](#40-governance)
+* [41. Contribution Model](#41-contribution-model)
+* [42. Licensing](#42-licensing)
+* [43. Sustainability](#43-sustainability)
+* [44. Independence](#44-independence)
+* [45. Competitive Philosophy](#45-competitive-philosophy)
+* [46. Success Criteria](#46-success-criteria)
+* [47. Failure Conditions](#47-failure-conditions)
+* [48. Non-Goals](#48-non-goals)
+* [49. Open Research Questions](#49-open-research-questions)
+* [50. Long-Term Evolution](#50-long-term-evolution)
+* [51. The End State](#51-the-end-state)
+* [52. Founder's Principle](#52-founders-principle)
+
+---
+
+# 0. Executive Summary
+
+NULL is an open-source project exploring a fundamental question:
+
+> **What would computing look like if users—not platforms—were the primary owners of their digital environments?**
+
+Modern computing is extraordinarily capable, but much of its infrastructure is fragmented across operating systems, cloud providers, application ecosystems, identity providers, advertising networks, data platforms, and proprietary services.
+
+Users often generate the data while organisations control the infrastructure surrounding it.
+
+NULL proposes an alternative architecture.
+
+The long-term project combines three ambitions:
+
+1. **A universal privacy-first personal computing platform**
+2. **An open layer for interoperable internet infrastructure**
+3. **A user-owned digital environment capable of existing across operating systems and devices**
+
+NULL is intended for everyone:
+
+* individuals;
+* families;
+* developers;
+* schools;
+* researchers;
+* businesses;
+* governments;
+* charities;
+* institutions;
+* independent communities.
+
+The project's first milestone is deliberately smaller:
+
+> **Build a working personal computing prototype.**
+
+The prototype is not expected to solve the entire vision.
+
+It exists to establish the foundational architecture from which the larger system can grow.
+
+NULL therefore distinguishes between:
+
+**Vision**
+
+What the project ultimately wants to make possible.
+
+**Specification**
+
+How the project currently proposes to achieve it.
+
+**Implementation**
+
+What has actually been built.
+
+**Evidence**
+
+What has been tested and demonstrated.
+
+No unimplemented feature should be presented as an existing capability.
+
+---
+
+# 1. The Declaration
+
+NULL begins with a simple proposition:
+
+> **Digital infrastructure should serve the person using it.**
+
+Computing should not require permanent dependence upon a single company.
+
+Users should be able to understand their software.
+
+Users should be able to move their data.
+
+Users should be able to choose their infrastructure.
+
+Developers should be able to build alternative implementations.
+
+Institutions should be able to operate their own systems.
+
+Communities should be able to fork and modify the software.
+
+Protocols should remain usable even if one implementation disappears.
+
+NULL therefore seeks to create software that is not merely **open source**, but structurally resistant to unnecessary centralisation.
+
+The ultimate measure of success is not whether NULL itself becomes the largest platform.
+
+It is whether NULL can enable an ecosystem in which **no single implementation needs to be the authority**.
+
+---
+
+# 2. The Problem
+
+## 2.1 Digital fragmentation
+
+A person's digital environment may consist of:
+
+* operating systems;
+* browsers;
+* email;
+* messaging;
+* cloud storage;
+* identity providers;
+* payment systems;
+* educational accounts;
+* social networks;
+* productivity software;
+* AI systems;
+* backups;
+* smart devices.
+
+These systems frequently operate independently.
+
+There is little universal ownership layer connecting them.
+
+---
+
+## 2.2 Platform lock-in
+
+Data and functionality can become dependent on particular ecosystems.
+
+Changing providers may require:
+
+* migrating data;
+* recreating accounts;
+* learning new software;
+* losing functionality;
+* rebuilding workflows.
+
+NULL aims to reduce this dependency through portability and open standards.
+
+---
+
+## 2.3 Centralised trust
+
+Many digital systems require users to trust an operator.
+
+That operator may control:
+
+* infrastructure;
+* authentication;
+* storage;
+* metadata;
+* updates;
+* analytics;
+* access policies.
+
+NULL investigates architectures where trust can instead be distributed between:
+
+* the user;
+* their devices;
+* independently operated infrastructure;
+* open protocols;
+* verifiable software.
+
+---
+
+## 2.4 Data asymmetry
+
+The user often creates information while another organisation gains operational control over it.
+
+NULL seeks to reverse this asymmetry.
+
+---
+
+## 2.5 Lack of meaningful portability
+
+A user should not have to ask:
+
+> "Can I leave?"
+
+after adopting a digital service.
+
+Portability should be a design requirement from the beginning.
+
+---
+
+# 3. The Vision
+
+NULL ultimately aims to provide a common foundation for personal computing and networked digital infrastructure.
+
+Conceptually:
+
+```text
+                         HUMAN
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │      NULL       │
+                  │ Personal Layer  │
+                  └────────┬────────┘
+                           │
+          ┌────────────────┼────────────────┐
+          │                │                │
+       Identity           Data          Permissions
+          │                │                │
+          └────────────────┼────────────────┘
+                           │
+                  ┌────────▼────────┐
+                  │   NULL CORE     │
+                  └────────┬────────┘
+                           │
+                 Platform Abstraction
+                           │
+       ┌───────────┬───────┼───────┬───────────┐
+       ▼           ▼       ▼       ▼           ▼
+    Windows      Linux   macOS  Android       iOS
+```
+
+Above the personal layer, applications communicate through open interfaces.
+
+Below it, the operating system provides access to hardware.
+
+Around it, independent infrastructure can provide optional network services.
+
+The result should be an ecosystem rather than a single monolithic application.
+
+---
+
+# 4. Who NULL Is For
+
+NULL is explicitly designed for **everyone**.
+
+The project does not assume that privacy, autonomy, or open infrastructure are niche concerns.
+
+### Individuals
+
+Personal computing, privacy, identity, files, applications and devices.
+
+### Families
+
+Shared infrastructure and controlled permissions.
+
+### Developers
+
+Open APIs, protocols and development environments.
+
+### Schools
+
+Managed computing without unnecessary vendor dependency.
+
+### Researchers
+
+Reproducible, inspectable infrastructure.
+
+### Businesses
+
+Self-hostable and controllable infrastructure.
+
+### Institutions
+
+Long-term maintainability and independence.
+
+### Communities
+
+Independent implementations and forks.
+
+The same underlying principles should apply regardless of scale.
+
+---
+
+# 5. What NULL Is
+
+NULL is intended to become a collection of interoperable components:
+
+```text
+NULL
+│
+├── Core
+├── Identity
+├── Storage
+├── Permissions
+├── Networking
+├── Synchronisation
+├── Application APIs
+├── Protocols
+├── Clients
+├── Development tools
+└── Infrastructure
+```
+
+Not every component needs to be developed by the same team.
+
+The architecture should encourage independent implementations.
+
+---
+
+# 6. What NULL Is Not
+
+NULL is not initially intended to be:
+
+* a replacement for every operating system;
+* a browser;
+* a social network;
+* a cryptocurrency;
+* an advertising platform;
+* a surveillance system;
+* a proprietary cloud;
+* a closed AI service;
+* a promise of perfect anonymity;
+* a system claiming immunity against every adversary.
+
+The project may integrate with existing technologies rather than attempting to replace them unnecessarily.
+
+---
+
+# 7. Core Principles
+
+## 7.1 User ownership
+
+Users should maintain meaningful control over their digital information.
+
+## 7.2 Privacy by architecture
+
+Privacy should be built into system design rather than added as a marketing feature.
+
+## 7.3 Local-first
+
+Local operation should be preferred whenever practical.
+
+## 7.4 Open protocols
+
+Interoperability should not depend upon permission from the original developers.
+
+## 7.5 No unnecessary telemetry
+
+The project should not collect information simply because collection is possible.
+
+## 7.6 Exportability
+
+Users should be able to retrieve their information in documented formats.
+
+## 7.7 Reversibility
+
+Users should be able to leave.
+
+## 7.8 Forkability
+
+Users and communities should be able to create alternatives.
+
+## 7.9 Security
+
+Security claims must be supported by engineering evidence.
+
+## 7.10 Accessibility
+
+Privacy and autonomy should not require advanced technical expertise.
+
+## 7.11 Compatibility
+
+The project should work with existing systems wherever doing so does not compromise its architecture.
+
+## 7.12 Honest limitations
+
+NULL must explicitly state what it cannot guarantee.
+
+---
+
+# 8. The NULL Model
+
+NULL is based on four ownership domains.
+
+```text
+┌─────────────────────────────────────────┐
+│                 PERSON                  │
+├─────────────────────────────────────────┤
+│              IDENTITY                   │
+├─────────────────────────────────────────┤
+│                DATA                     │
+├─────────────────────────────────────────┤
+│              DEVICES                    │
+├─────────────────────────────────────────┤
+│           INFRASTRUCTURE                │
+└─────────────────────────────────────────┘
+```
+
+The system should allow users to control or choose each layer independently wherever practical.
+
+---
+
+# 9. Architectural Philosophy
+
+NULL should avoid becoming a giant monolith.
+
+Instead:
+
+```text
+                 NULL ECOSYSTEM
+                       │
+        ┌──────────────┼──────────────┐
+        ▼              ▼              ▼
+     Core A          Core B          Core C
+        │              │              │
+        └──────────────┼──────────────┘
+                       │
+                Shared Protocols
+```
+
+Multiple implementations should be able to coexist.
+
+The protocol should define interoperability.
+
+The implementation should define behaviour within the protocol.
+
+---
+
+# 10. System Architecture
+
+The conceptual stack is:
+
+```text
+┌─────────────────────────────────────────┐
+│             User Applications            │
+├─────────────────────────────────────────┤
+│              NULL APIs                  │
+├─────────────────────────────────────────┤
+│       NULL Services / Modules           │
+├─────────────────────────────────────────┤
+│              NULL Core                  │
+├─────────────────────────────────────────┤
+│       Platform Abstraction Layer        │
+├─────────────────────────────────────────┤
+│ Operating System / Runtime Environment  │
+├─────────────────────────────────────────┤
+│                 Hardware                │
+└─────────────────────────────────────────┘
+```
+
+The core should expose stable interfaces.
+
+Platform-specific behaviour should remain behind adapters.
+
+---
+
+# 11. NULL Core
+
+The NULL Core is the foundational runtime.
+
+Potential responsibilities:
+
+* configuration;
+* identity;
+* secure storage;
+* permissions;
+* networking;
+* synchronisation;
+* application communication;
+* event handling;
+* system state;
+* plugin management.
+
+The core should avoid unnecessary UI assumptions.
+
+This allows:
+
+* graphical clients;
+* command-line clients;
+* accessibility interfaces;
+* mobile interfaces;
+* third-party clients.
+
+---
+
+# 12. Identity
+
+Identity is a foundational research area.
+
+NULL should investigate user-controlled identity systems that can support:
+
+* device identity;
+* user identity;
+* cryptographic credentials;
+* authentication;
+* authorisation;
+* recovery;
+* revocation;
+* portability;
+* selective disclosure.
+
+NULL should prefer existing standards and established cryptographic constructions where appropriate.
+
+The project will not invent cryptography merely to create proprietary technology.
+
+---
+
+# 13. Data
+
+NULL treats data as a first-class resource.
+
+Data should be:
+
+* discoverable;
+* exportable;
+* portable;
+* structured;
+* permission-controlled;
+* protected where necessary.
+
+A future NULL application should not trap its user inside an undocumented proprietary database.
+
+The system should favour:
+
+> **Data portability over ecosystem dependency.**
+
+---
+
+# 14. Permissions
+
+Applications should not automatically receive unrestricted access to the user's environment.
+
+NULL should eventually provide a permission model for resources such as:
+
+* files;
+* identity;
+* contacts;
+* network access;
+* device capabilities;
+* stored credentials;
+* sensitive information.
+
+Conceptually:
+
+```text
+APPLICATION
+     │
+     ▼
+REQUEST RESOURCE
+     │
+     ▼
+NULL PERMISSION SYSTEM
+     │
+ ┌───┴────┐
+ ▼        ▼
+ALLOW    DENY
+```
+
+Permissions should be understandable to normal users.
+
+---
+
+# 15. Privacy
+
+NULL's privacy model is based on **data minimisation and user control**.
+
+Potential requirements include:
+
+* no unnecessary telemetry;
+* local processing where practical;
+* encrypted sensitive storage;
+* explicit external communication;
+* configurable infrastructure;
+* transparent dependencies;
+* minimal metadata;
+* user-controlled logs.
+
+Privacy should never be defined as:
+
+> "The developers promise not to look."
+
+The stronger goal is:
+
+> **The architecture minimises what developers could access in the first place.**
+
+---
+
+# 16. Security
+
+Security must exist throughout the lifecycle:
+
+```text
+Design
+  ↓
+Implementation
+  ↓
+Testing
+  ↓
+Review
+  ↓
+Release
+  ↓
+Monitoring
+  ↓
+Patch
+  ↓
+Audit
+```
+
+The project should eventually implement:
+
+* dependency scanning;
+* static analysis;
+* fuzzing;
+* security testing;
+* signed releases;
+* vulnerability reporting;
+* security advisories;
+* reproducible builds where practical.
+
+---
+
+# 17. Networking
+
+Networking should be modular.
+
+NULL should not assume that all communication must pass through NULL-operated servers.
+
+Potential models:
+
+### Direct
+
+Device-to-device communication.
+
+### Peer-assisted
+
+Multiple devices cooperate.
+
+### Relay
+
+Independent infrastructure relays traffic.
+
+### Self-hosted
+
+Users or institutions operate infrastructure themselves.
+
+The architecture should support more than one model.
+
+---
+
+# 18. Synchronisation
+
+Synchronisation should allow a user's environment to exist across multiple devices.
+
+Conceptually:
+
+```text
+        DEVICE A
+            │
+       ┌────┴────┐
+       │  NULL   │
+       └────┬────┘
+            │
+       Synchronisation
+            │
+       ┌────┴────┐
+       │  NULL   │
+       └────┬────┘
+            │
+        DEVICE B
+```
+
+Synchronization must account for:
+
+* conflicts;
+* offline operation;
+* encryption;
+* device revocation;
+* version history;
+* partial synchronization;
+* recovery.
+
+---
+
+# 19. Applications
+
+Applications should use NULL capabilities through documented interfaces.
+
+For example:
+
+```text
+Application
+     │
+     ├── Request identity
+     ├── Request storage
+     ├── Request network
+     └── Request permissions
+             │
+             ▼
+          NULL Core
+```
+
+Applications should not need to reinvent fundamental infrastructure independently.
+
+---
+
+# 20. Protocols
+
+Protocols are more important than the official implementation.
+
+A NULL protocol should define:
+
+* formats;
+* capabilities;
+* versioning;
+* authentication;
+* error handling;
+* compatibility;
+* security expectations.
+
+A third-party implementation should be able to implement the protocol without copying NULL's source code.
+
+---
+
+# 21. Cross-Platform Architecture
+
+The first platform targets should be:
+
+1. Windows
+2. Linux
+3. macOS
+
+Later:
+
+4. Android
+5. iOS
+
+The architecture should distinguish:
+
+### Portable core
+
+Business logic, data structures, protocols and cryptographic interfaces.
+
+### Platform adapter
+
+OS-specific capabilities.
+
+```text
+                 NULL CORE
+                     │
+       ┌─────────────┼─────────────┐
+       ▼             ▼             ▼
+    Windows        Linux         macOS
+    Adapter        Adapter       Adapter
+```
+
+Cross-platform compatibility is an architectural requirement, not merely a release checklist.
+
+---
+
+# 22. Interoperability
+
+NULL should cooperate with existing technology where practical.
+
+The project should avoid creating proprietary alternatives merely for the sake of being different.
+
+Where established standards solve a problem well, NULL should consider adopting them.
+
+The guiding principle is:
+
+> **Replace dependence, not compatibility.**
+
+---
+
+# 23. Forkability
+
+Forking is a feature.
+
+A healthy NULL ecosystem could eventually contain:
+
+```text
+NULL
+├── Official
+├── Community
+├── Minimal
+├── Institutional
+├── Security-focused
+└── Independent forks
+```
+
+The project should not intentionally make forks difficult through artificial technical restrictions.
+
+---
+
+# 24. Local-First Design
+
+NULL should function meaningfully without an internet connection wherever possible.
+
+A disconnected user should still be able to perform core operations.
+
+This reduces:
+
+* service dependence;
+* outages;
+* latency;
+* unnecessary network communication.
+
+Network access should enhance the system rather than define whether it functions at all.
+
+---
+
+# 25. Trust Model
+
+NULL aims to minimise central trust.
+
+The user may choose to trust:
+
+* their device;
+* another device;
+* a self-hosted server;
+* an institution;
+* an independent relay;
+* an implementation.
+
+The user should not automatically have to trust the NULL project itself for basic functionality.
+
+---
+
+# 26. Threat Model
+
+NULL will explicitly document its security assumptions.
+
+Potential threats include:
+
+* malicious applications;
+* malicious websites;
+* tracking systems;
+* compromised servers;
+* compromised infrastructure;
+* network observation;
+* data breaches;
+* supply-chain attacks;
+* stolen credentials;
+* malicious insiders.
+
+NULL cannot guarantee protection against every threat.
+
+For example:
+
+> **If an attacker has complete control of a device, application-level guarantees may no longer hold.**
+
+Such limitations must be documented rather than hidden.
+
+---
+
+# 27. Cryptography
+
+Cryptography will be treated as infrastructure.
+
+Rules:
+
+1. Do not invent novel cryptographic primitives unnecessarily.
+2. Prefer established standards.
+3. Prefer widely reviewed libraries.
+4. Keep cryptographic code small.
+5. Separate cryptographic interfaces from application logic.
+6. Document security assumptions.
+7. Obtain expert review for security-critical implementations.
+
+NULL's goal is not to create a new cryptographic theory.
+
+Its goal is to **use cryptography correctly**.
+
+---
+
+# 28. Artificial Intelligence
+
+AI is potentially a major component of future NULL versions.
+
+However, AI should remain subordinate to user ownership.
+
+Potential principles:
+
+* local models where practical;
+* transparent external model use;
+* explicit data permissions;
+* no hidden training on private user data;
+* replaceable AI providers;
+* model portability where technically possible.
+
+A future NULL environment might allow:
+
+```text
+Local Model
+      │
+      ├── Personal files
+      ├── Personal knowledge
+      └── Local applications
+```
+
+without requiring all private information to leave the user's device.
+
+---
+
+# 29. Institutional Use
+
+NULL should be designed to scale from one person to large organisations.
+
+Institutions may require:
+
+* policy management;
+* identity management;
+* access control;
+* auditing;
+* deployment tools;
+* self-hosting;
+* device management;
+* compliance tooling.
+
+Institutional functionality must not destroy the fundamental user-ownership architecture.
+
+---
+
+# 30. Accessibility
+
+NULL should be usable by people with different technical abilities.
+
+Accessibility should include:
+
+* keyboard navigation;
+* screen-reader compatibility;
+* clear permission explanations;
+* readable interfaces;
+* localisation;
+* sensible defaults.
+
+Privacy should not require users to understand cryptography.
+
+---
+
+# 31. Internationalisation
+
+The project should eventually support international contributors and users.
+
+Requirements may include:
+
+* translation infrastructure;
+* Unicode support;
+* regional formatting;
+* multilingual documentation;
+* right-to-left interfaces where appropriate.
+
+---
+
+# 32. Technology Strategy
+
+Technology choices should follow requirements.
+
+### Initial prototype
+
+**Python**
+
+Reason:
+
+* fast development;
+* accessible learning curve;
+* excellent ecosystem;
+* useful for validating concepts.
+
+### Potential systems core
+
+**Rust**
+
+Potential advantages:
+
+* memory safety;
+* performance;
+* systems programming;
+* cross-platform capability.
+
+This remains a technical hypothesis until tested.
+
+### Interface
+
+Potential options include:
+
+* TypeScript;
+* native UI;
+* cross-platform frameworks;
+* web technologies.
+
+No UI framework is permanently selected at this stage.
+
+### Databases
+
+The project should select storage technology based on:
+
+* reliability;
+* portability;
+* security;
+* offline capability;
+* performance;
+* ecosystem maturity.
+
+---
+
+# 33. Repository Architecture
+
+The initial repository should be understandable to a new contributor.
+
+```text
+null/
+│
+├── README.md
+├── FOUNDING_SPEC.md
+├── ARCHITECTURE.md
+├── ROADMAP.md
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+│
+├── docs/
+│   ├── concepts/
+│   ├── protocol/
+│   ├── security/
+│   └── development/
+│
+├── core/
+├── clients/
+├── platforms/
+├── protocols/
+├── tests/
+└── tools/
+```
+
+The exact structure may evolve.
+
+---
+
+# 34. Development Methodology
+
+NULL development should follow:
+
+> **Research → Design → Prototype → Test → Review → Document → Iterate**
+
+The project should avoid:
+
+> Build → hype → discover architecture is broken.
+
+Early development should prioritise learning.
+
+---
+
+# 35. Prototype — Version 0.01
+
+The first milestone is:
+
+# **A working personal computing prototype.**
+
+It should not attempt to implement the entire vision.
+
+The initial prototype should establish the central concept.
+
+### Candidate capabilities
+
+```text
+null init
+```
+
+Creates a local NULL environment.
+
+```text
+null status
+```
+
+Displays the environment.
+
+```text
+null identity create
+```
+
+Creates a local identity.
+
+```text
+null data create
+```
+
+Creates a protected local data store.
+
+```text
+null data list
+```
+
+Displays available user-owned data.
+
+```text
+null data export
+```
+
+Exports data.
+
+```text
+null data delete
+```
+
+Deletes selected data.
+
+The first prototype should operate locally.
+
+No central account should be necessary.
+
+No cloud dependency should be required.
+
+---
+
+# 36. Development Roadmap
+
+## Stage 0 — Foundation
+
+* repository;
+* documentation;
+* architecture;
+* threat model;
+* coding standards;
+* prototype.
+
+## Stage 1 — Local Core
+
+* local identity;
+* local data;
+* configuration;
+* permissions;
+* CLI.
+
+## Stage 2 — Security
+
+* encryption;
+* secure storage;
+* dependency review;
+* testing.
+
+## Stage 3 — Cross-Platform
+
+* Windows;
+* Linux;
+* macOS.
+
+## Stage 4 — APIs
+
+* stable interfaces;
+* application integration;
+* protocol documentation.
+
+## Stage 5 — Multi-Device
+
+* synchronisation;
+* device management;
+* recovery.
+
+## Stage 6 — Open Infrastructure
+
+* independent servers;
+* relays;
+* self-hosting;
+* interoperability.
+
+## Stage 7 — Ecosystem
+
+* third-party applications;
+* third-party clients;
+* forks;
+* alternative implementations.
+
+## Stage 8 — Universal Layer
+
+Explore integration across:
+
+* desktop;
+* mobile;
+* web;
+* institutional infrastructure;
+* internet services.
+
+---
+
+# 37. Security Development Lifecycle
+
+Security begins before implementation.
+
+Every major component should eventually go through:
+
+```text
+Threat identification
+       ↓
+Design review
+       ↓
+Implementation
+       ↓
+Automated testing
+       ↓
+Security testing
+       ↓
+Independent review
+       ↓
+Release
+       ↓
+Monitoring
+```
+
+Critical vulnerabilities should receive priority over feature development.
+
+---
+
+# 38. Testing
+
+Testing should eventually include:
+
+### Unit testing
+
+Individual components.
+
+### Integration testing
+
+Components interacting together.
+
+### Compatibility testing
+
+Different platforms and implementations.
+
+### Fuzz testing
+
+Unexpected and malformed input.
+
+### Security testing
+
+Attack-oriented testing.
+
+### Performance testing
+
+Resource and latency measurements.
+
+### Recovery testing
+
+Failure, corruption and interrupted operations.
+
+---
+
+# 39. Documentation
+
+Documentation is part of the product.
+
+Every major system should eventually have:
+
+* user documentation;
+* developer documentation;
+* protocol documentation;
+* security documentation;
+* architecture documentation;
+* deployment documentation.
+
+A system that only its creators understand is not truly open.
+
+---
+
+# 40. Governance
+
+NULL should eventually develop transparent governance.
+
+Potential roles:
+
+* core maintainers;
+* security maintainers;
+* protocol maintainers;
+* documentation maintainers;
+* community representatives.
+
+Major architectural changes should eventually use documented proposals.
+
+A future RFC process may be introduced:
+
+```text
+Proposal
+   ↓
+Discussion
+   ↓
+Prototype
+   ↓
+Review
+   ↓
+Decision
+   ↓
+Specification
+```
+
+---
+
+# 41. Contribution Model
+
+Contributions may include:
+
+* code;
+* testing;
+* documentation;
+* translations;
+* security research;
+* UI design;
+* accessibility;
+* protocol research.
+
+The project should reward technical quality rather than contributor status.
+
+---
+
+# 42. Licensing
+
+The final licence must be chosen deliberately.
+
+The decision should consider:
+
+* software freedom;
+* commercial use;
+* institutional adoption;
+* patent protection;
+* forkability;
+* ecosystem compatibility.
+
+No licence should be selected merely because it is popular.
+
+The final decision should be documented separately.
+
+---
+
+# 43. Sustainability
+
+NULL should not depend on selling user data.
+
+Potential sustainable models include:
+
+* donations;
+* grants;
+* sponsorship;
+* institutional support;
+* optional hosted services;
+* professional support;
+* consulting;
+* foundation funding.
+
+Core open-source functionality should remain available independently of optional commercial services.
+
+---
+
+# 44. Independence
+
+The project should avoid becoming dependent upon one:
+
+* cloud provider;
+* corporation;
+* funding source;
+* hosting platform;
+* identity provider;
+* developer.
+
+GitHub may initially host the project.
+
+However, the project should maintain the ability to migrate its infrastructure if necessary.
+
+---
+
+# 45. Competitive Philosophy
+
+NULL should not assume that existing organisations are incapable of building similar technology.
+
+Competition should be expected.
+
+The project should compete through:
+
+* architecture;
+* openness;
+* interoperability;
+* user control;
+* security;
+* community;
+* transparency.
+
+The objective is not to prevent competitors from implementing similar ideas.
+
+The objective is to make the **open ecosystem itself** valuable.
+
+---
+
+# 46. Success Criteria
+
+NULL succeeds if it demonstrates:
+
+### Technical independence
+
+Users can operate meaningful functionality without central NULL infrastructure.
+
+### Portability
+
+Users can move data between implementations.
+
+### Interoperability
+
+Independent implementations can communicate.
+
+### Security
+
+Security properties can be independently evaluated.
+
+### Community
+
+People other than the original creator can contribute.
+
+### Forkability
+
+Alternative implementations can exist without breaking the ecosystem.
+
+### Longevity
+
+The system remains useful beyond the lifetime of its original developers.
+
+The ultimate success criterion is:
+
+> **NULL does not need to be owned by anyone to continue existing.**
+
+---
+
+# 47. Failure Conditions
+
+The project should consider itself architecturally compromised if it becomes dependent upon:
+
+* mandatory central accounts;
+* mandatory cloud infrastructure;
+* hidden telemetry;
+* proprietary protocols;
+* irreversible data formats;
+* one company's infrastructure;
+* one developer's private knowledge.
+
+These conditions should trigger architectural review.
+
+---
+
+# 48. Non-Goals
+
+NULL will not initially attempt to:
+
+* replace the entire internet;
+* replace Windows;
+* replace Linux;
+* replace macOS;
+* create a new CPU architecture;
+* create a new programming language;
+* invent cryptography;
+* build a new cryptocurrency;
+* solve every privacy problem;
+* solve every security problem;
+* become an AI company;
+* build every application itself.
+
+The project must remain capable of saying:
+
+> **"Someone else already solves this better."**
+
+Interoperating with good external software is often superior to rebuilding it.
+
+---
+
+# 49. Open Research Questions
+
+The following are deliberately unresolved.
+
+### Identity
+
+Which existing standards best support user-owned identity?
+
+### Storage
+
+What storage architecture best balances portability, security and reliability?
+
+### Synchronisation
+
+Which synchronisation model provides the strongest combination of usability and decentralisation?
+
+### Permissions
+
+How can permissions be powerful without becoming incomprehensible?
+
+### Mobile
+
+How much of the core can realistically operate within Android and iOS restrictions?
+
+### Protocols
+
+Which protocols should NULL define, and which should it adopt?
+
+### Cryptography
+
+Which mature libraries should form the security foundation?
+
+### Governance
+
+At what point should governance move beyond the founding maintainers?
+
+### Licensing
+
+Which licence best preserves the project's long-term goals?
+
+These questions require research rather than premature certainty.
+
+---
+
+# 50. Long-Term Evolution
+
+NULL should evolve in layers.
+
+## Generation I — Personal
+
+One user.
+
+One device.
+
+Local infrastructure.
+
+## Generation II — Portable
+
+Multiple devices.
+
+Portable identity.
+
+Portable data.
+
+## Generation III — Networked
+
+Secure communication.
+
+Synchronisation.
+
+Independent infrastructure.
+
+## Generation IV — Interoperable
+
+Third-party implementations.
+
+Open protocols.
+
+Alternative clients.
+
+## Generation V — Institutional
+
+Schools.
+
+Businesses.
+
+Research organisations.
+
+Public institutions.
+
+## Generation VI — Ecosystem
+
+Independent applications.
+
+Independent infrastructure.
+
+Independent distributions.
+
+## Generation VII — Open Digital Infrastructure
+
+NULL becomes less an application and more a **standardised foundation upon which other systems can be built.**
+
+---
+
+# 51. The End State
+
+The ultimate NULL architecture can be represented as:
+
+```text
+                         PEOPLE
+                           │
+                           ▼
+                  ┌─────────────────┐
+                  │      NULL       │
+                  │ Personal Layer  │
+                  └────────┬────────┘
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+     Identity             Data           Permissions
+        │                  │                  │
+        └──────────────────┼──────────────────┘
+                           │
+                    ┌──────▼──────┐
+                    │ NULL CORE   │
+                    └──────┬──────┘
+                           │
+                    OPEN PROTOCOLS
+                           │
+          ┌────────────────┼────────────────┐
+          ▼                ▼                ▼
+       Devices         Applications     Services
+          │                │                │
+          └────────────────┼────────────────┘
+                           │
+                  INDEPENDENT NETWORK
+                           │
+        ┌──────────────────┼──────────────────┐
+        ▼                  ▼                  ▼
+     Personal           Community        Institutional
+   Infrastructure     Infrastructure     Infrastructure
+```
+
+The system should not have a single mandatory centre.
+
+It should have **interoperable centres chosen by users**.
+
+---
+
+# 52. Founder's Principle
+
+NULL begins with a contradiction.
+
+The name represents **absence**.
+
+But the project is not about having nothing.
+
+It is about removing unnecessary ownership.
+
+Removing unnecessary surveillance.
+
+Removing unnecessary dependence.
+
+Removing unnecessary lock-in.
+
+Removing unnecessary barriers between a person and their own computing environment.
+
+The objective is not to make the user invisible.
+
+The objective is to make the user **sovereign over their own digital environment**.
+
+NULL therefore adopts the following founding principle:
+
+> **No person should need permission from a single company to control the fundamental infrastructure of their own digital life.**
+
+The project will begin as a prototype.
+
+It may eventually become a platform.
+
+It may eventually become a protocol.
+
+It may eventually become an ecosystem.
+
+And if the architecture succeeds, it may eventually become something more important:
+
+> **Infrastructure that nobody needs to own for everyone to use.**
+
+---
+
+# Appendix A — Initial Repository
+
+```text
+null/
+│
+├── README.md
+├── FOUNDING_SPEC.md
+├── ARCHITECTURE.md
+├── ROADMAP.md
+├── SECURITY.md
+├── CONTRIBUTING.md
+├── CODE_OF_CONDUCT.md
+├── LICENSE
+│
+├── docs/
+│   ├── concepts/
+│   ├── architecture/
+│   ├── protocols/
+│   ├── security/
+│   └── research/
+│
+├── core/
+│   ├── identity/
+│   ├── storage/
+│   ├── permissions/
+│   ├── networking/
+│   └── configuration/
+│
+├── clients/
+│   ├── cli/
+│   └── desktop/
+│
+├── platforms/
+│   ├── windows/
+│   ├── linux/
+│   └── macos/
+│
+├── protocols/
+│
+├── tests/
+│
+└── tools/
+```
+
+This structure is provisional.
+
+Architecture should change when evidence demonstrates that another structure is superior.
+
+---
+
+# Appendix B — Initial CLI
+
+```text
+null init
+null status
+
+null identity create
+null identity list
+null identity revoke
+
+null data create
+null data list
+null data export
+null data delete
+
+null device list
+null device revoke
+
+null config show
+```
+
+These commands represent an initial conceptual interface, not a final API commitment.
+
+---
+
+# Appendix C — Architectural Rule
+
+> **The official implementation must never be confused with the NULL protocol.**
+
+The protocol should be independently implementable.
+
+The official implementation should be replaceable.
+
+---
+
+# Appendix D — Engineering Rule
+
+> **Do not build complexity before proving necessity.**
+
+Every major component should answer:
+
+1. What problem does this solve?
+2. Why does it belong in NULL?
+3. Why can't an existing standard solve it?
+4. What security assumptions does it introduce?
+5. Can it be replaced?
+6. Can it be tested?
+7. Can it be independently implemented?
+
+If these questions cannot be answered, the feature is not ready for the core.
+
+---
+
+# Appendix E — Prototype Definition of Done
+
+NULL v0.01 will be considered successful when:
+
+* [ ] The project builds from a clean checkout.
+* [ ] The program runs locally.
+* [ ] A user can initialise a NULL environment.
+* [ ] A local identity can be created.
+* [ ] Local data can be stored.
+* [ ] Data can be exported.
+* [ ] Data can be deleted.
+* [ ] No mandatory cloud service is required.
+* [ ] Core functionality is documented.
+* [ ] Automated tests exist.
+* [ ] The security assumptions are documented.
+* [ ] Another developer can reproduce the build.
+* [ ] The codebase is understandable to someone who did not create it.
+
+**That is the first victory.**
+
+Not millions of users.
+
+Not a giant application.
+
+Not a company.
+
+A working foundation.
+
+---
+
+# Appendix F — The Long Game
+
+NULL is explicitly allowed to be a long-term project.
+
+The project should optimise for:
+
+**correctness over speed**
+
+**architecture over hype**
+
+**community over control**
+
+**interoperability over lock-in**
+
+**security over convenience**
+
+**user ownership over extraction**
+
+**longevity over short-term growth**
+
+The first version may be tiny.
+
+The final vision is not.
+
+---
+
+## NULL
+
+**Build the foundation.**
+
+**Open the protocol.**
+
+**Give the user the keys.**
+
+**Let everyone build.**
+
+
+thanks, :9
